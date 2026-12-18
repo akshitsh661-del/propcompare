@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#fef3c7"/>
+  <rect y="280" width="640" height="120" fill="#dcfce7"/>
+  <rect x="145" y="88" width="350" height="240" rx="10" fill="#7c3aed"/>
+  <rect x="135" y="76" width="370" height="16" rx="5" fill="#5b21b6"/>
+  <g fill="#ede9fe">
+    <rect x="175" y="114" width="76" height="42" rx="4"/>
+    <rect x="282" y="114" width="76" height="42" rx="4"/>
+    <rect x="389" y="114" width="76" height="42" rx="4"/>
+    <rect x="175" y="176" width="76" height="42" rx="4"/>
+    <rect x="282" y="176" width="76" height="42" rx="4"/>
+    <rect x="389" y="176" width="76" height="42" rx="4"/>
+  </g>
+  <!-- Balconies -->
+  <rect x="170" y="152" width="86" height="10" rx="2" fill="#ddd6fe"/>
+  <rect x="277" y="152" width="86" height="10" rx="2" fill="#ddd6fe"/>
+  <rect x="384" y="152" width="86" height="10" rx="2" fill="#ddd6fe"/>
+  <rect x="275" y="255" width="90" height="73" rx="6" fill="#4c1d95"/>
+  <rect x="286" y="266" width="68" height="62" rx="3" fill="#c4b5fd"/>
+  <rect x="0" y="328" width="640" height="72" fill="#475569"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#f1f5f9"/>
+  <rect y="330" width="640" height="70" fill="#334155"/>
+  <!-- Commercial Glass Complex -->
+  <rect x="120" y="100" width="400" height="230" rx="8" fill="#0f172a"/>
+  <rect x="136" y="116" width="368" height="110" rx="4" fill="#0284c7"/>
+  <line x1="258" y1="116" x2="258" y2="226" stroke="#bae6fd" stroke-width="4"/>
+  <line x1="382" y1="116" x2="382" y2="226" stroke="#bae6fd" stroke-width="4"/>
+  <line x1="136" y1="171" x2="504" y2="171" stroke="#bae6fd" stroke-width="4"/>
+  <!-- Ground Floor Retail Bay -->
+  <rect x="144" y="244" width="160" height="86" rx="4" fill="#e0f2fe"/>
+  <rect x="336" y="244" width="160" height="86" rx="4" fill="#e0f2fe"/>
+  <rect x="205" y="256" width="38" height="74" fill="#0369a1"/>
+  <rect x="397" y="256" width="38" height="74" fill="#0369a1"/>
+  <rect x="220" y="72" width="200" height="28" rx="6" fill="#f59e0b"/>
+  <text x="320" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">COMMERCIAL HUB</text>
+</svg>

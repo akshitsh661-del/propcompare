@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky2)"/>
+  <circle cx="110" cy="84" r="32" fill="#fb923c" opacity="0.85"/>
+  <!-- Twin Modern Towers -->
+  <rect x="130" y="105" width="175" height="235" rx="6" fill="#0f766e"/>
+  <rect x="335" y="75" width="175" height="265" rx="6" fill="#115e59"/>
+  <rect x="122" y="95" width="191" height="14" rx="4" fill="#134e4a"/>
+  <rect x="327" y="65" width="191" height="14" rx="4" fill="#042f2e"/>
+  <g fill="#ccfbf1">
+    <rect x="152" y="128" width="46" height="28" rx="3"/><rect x="234" y="128" width="46" height="28" rx="3"/>
+    <rect x="152" y="176" width="46" height="28" rx="3"/><rect x="234" y="176" width="46" height="28" rx="3"/>
+    <rect x="152" y="224" width="46" height="28" rx="3"/><rect x="234" y="224" width="46" height="28" rx="3"/>
+    <rect x="357" y="100" width="46" height="28" rx="3"/><rect x="439" y="100" width="46" height="28" rx="3"/>
+    <rect x="357" y="148" width="46" height="28" rx="3"/><rect x="439" y="148" width="46" height="28" rx="3"/>
+    <rect x="357" y="196" width="46" height="28" rx="3"/><rect x="439" y="196" width="46" height="28" rx="3"/>
+    <rect x="357" y="244" width="46" height="28" rx="3"/><rect x="439" y="244" width="46" height="28" rx="3"/>
+  </g>
+  <rect x="0" y="336" width="640" height="64" fill="#22c55e" opacity="0.28"/>
+  <rect x="0" y="352" width="640" height="48" fill="#334155"/>
+</svg>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropCompare — Smart Real Estate & Property Price Comparison</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand" id="brandHomeLink">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21V13h6v8"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>PropCompare</strong>
+          <small>District Price &amp; Value Finder</small>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary role navigation">
+        <button type="button" class="nav-tab active" data-view="customer" id="navCustomerBtn">
+          Customer Portal
+        </button>
+        <button type="button" class="nav-tab" data-view="broker" id="navBrokerBtn">
+          Broker Panel
+        </button>
+      </nav>
+
+      <div class="nav-user" id="navBrokerStatus">
+        <span class="pill pill-muted">Guest Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- ==================== CUSTOMER PORTAL VIEW ==================== -->
+    <section id="customerView" class="view-section active">
+      <!-- Hero & Smart Search Filter -->
+      <div class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <span class="hero-badge">Smart Value Engine • Real-Time District Comparison</span>
+            <h1>Find the Best Value Property Within Your Budget</h1>
+            <p>
+              Compare verified flats, houses, plots, and commercial spaces across districts by
+              exact INR price, price per sq. ft., and amenities.
+            </p>
+          </div>
+
+          <form id="searchFilterForm" class="filter-card" autocomplete="off">
+            <div class="filter-grid">
+              <div class="form-group">
+                <label for="filterDistrict">District</label>
+                <select id="filterDistrict">
+                  <option value="All">All Districts</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="filterType">Property Type</label>
+                <select id="filterType">
+                  <option value="All">All Types</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="filterBudget">Maximum Budget (INR)</label>
+                <input
+                  type="number"
+                  id="filterBudget"
+                  placeholder="e.g. 1000000"
+                  min="50000"
+                  step="25000"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="filterQuery">Locality / Keyword</label>
+                <input
+                  type="text"
+                  id="filterQuery"
+                  placeholder="e.g. Wagholi, Metro, 2 BHK..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="filterSort">Sort By</label>
+                <select id="filterSort">
+                  <option value="value_desc">Best Value Score</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="ppsf_asc">Price / Sq. Ft.: Low to High</option>
+                  <option value="area_desc">Area: Largest First</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-footer">
+              <div class="budget-presets" aria-label="Quick budget presets">
+                <span class="preset-label">Quick Budget:</span>
+                <button type="button" class="chip" data-budget="900000">Up to ₹9L</button>
+                <button type="button" class="chip" data-budget="1000000">Up to ₹10L</button>
+                <button type="button" class="chip" data-budget="1200000">Up to ₹12L</button>
+                <button type="button" class="chip" data-budget="1500000">Up to ₹15L</button>
+                <button type="button" class="chip" data-budget="2500000">Up to ₹25L</button>
+                <button type="button" class="chip chip-active" data-budget="">All Budgets</button>
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">
+                  Reset Filters
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm">
+                  Search Properties
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Results & Best Value Banner -->
+      <div class="container results-section">
+        <div id="bestValueBanner" class="best-value-banner hidden"></div>
+
+        <div class="results-toolbar">
+          <div>
+            <h2 id="resultsHeading">Available Properties</h2>
+            <p id="resultsSubtext" class="muted-text">Loading properties...</p>
+          </div>
+          <div class="compare-hint-pill">
+            <span>Select <strong>2–4 properties</strong> to compare side-by-side</span>
+          </div>
+        </div>
+
+        <div id="propertyGrid" class="property-grid"></div>
+
+        <div id="emptyResults" class="empty-state hidden">
+          <div class="empty-icon">🏠</div>
+          <h3>No properties matched your budget or filters</h3>
+          <p>Try increasing your maximum budget or switching to "All Districts".</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Show All Properties</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BROKER / DEALER PANEL VIEW ==================== -->
+    <section id="brokerView" class="view-section">
+      <div class="container broker-container">
+        <!-- Auth Card (Shown when logged out) -->
+        <div id="brokerAuthPanel" class="auth-wrapper">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Broker &amp; Property Dealer Portal</h2>
+              <p>Sign in to list, edit, or manage properties across districts.</p>
+            </div>
+
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab active" id="showLoginTab">Broker Login</button>
+              <button type="button" class="auth-tab" id="showRegisterTab">Register New Broker</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="brokerLoginForm" class="auth-form">
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" required placeholder="broker@agency.in" />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter password" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="brokerRegisterForm" class="auth-form hidden">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="regName">Full Name</label>
+                  <input type="text" id="regName" required placeholder="e.g. Suresh Patil" />
+                </div>
+                <div class="form-group">
+                  <label for="regAgency">Agency / Firm Name</label>
+                  <input type="text" id="regAgency" required placeholder="e.g. Skyline Realtors" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="regEmail">Email Address</label>
+                  <input type="email" id="regEmail" required placeholder="suresh@skyline.in" />
+                </div>
+                <div class="form-group">
+                  <label for="regPhone">Contact Number</label>
+                  <input type="tel" id="regPhone" required placeholder="+91 98765 43210" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password (min 6 chars)</label>
+                <input type="password" id="regPassword" minlength="6" required placeholder="Create password" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Create Broker Account</button>
+            </form>
+
+            <!-- Demo Quick-Login Box -->
+            <div class="demo-accounts-box">
+              <div class="demo-title">Quick Demo Login (Pre-loaded Brokers • Password: <code>broker123</code>)</div>
+              <div class="demo-btn-group">
+                <button type="button" class="btn btn-outline btn-xs demo-login-btn" data-email="rajesh@sahyadrirealty.in">
+                  Rajesh (Sahyadri Realty)
+                </button>
+                <button type="button" class="btn btn-outline btn-xs demo-login-btn" data-email="priya@vidarbhahomes.in">
+                  Priya (Vidarbha Homes)
+                </button>
+                <button type="button" class="btn btn-outline btn-xs demo-login-btn" data-email="amit@metroedge.in">
+                  Amit (MetroEdge)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logged-In Broker Dashboard -->
+        <div id="brokerDashboard" class="hidden">
+          <div class="dashboard-header">
+            <div>
+              <span class="hero-badge">Broker Workspace</span>
+              <h2 id="brokerWelcomeTitle">Welcome back</h2>
+              <p id="brokerWelcomeSub" class="muted-text"></p>
+            </div>
+            <div class="dashboard-actions">
+              <button type="button" class="btn btn-primary" id="openNewPropertyBtn">
+                + Add New Property
+              </button>
+              <button type="button" class="btn btn-outline" id="brokerLogoutBtn">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-grid" id="brokerStatsGrid"></div>
+
+          <!-- Add / Edit Property Form Card -->
+          <div id="propertyFormCard" class="form-card hidden">
+            <div class="form-card-header">
+              <h3 id="propertyFormTitle">Add New Property Listing</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancelPropertyFormBtn">Cancel</button>
+            </div>
+
+            <form id="propertyForm">
+              <input type="hidden" id="propId" />
+              <div class="form-grid-3">
+                <div class="form-group span-2">
+                  <label for="propTitle">Property Title *</label>
+                  <input type="text" id="propTitle" required placeholder="e.g. Emerald Park 1 BHK Budget Flat" />
+                </div>
+                <div class="form-group">
+                  <label for="propType">Property Type *</label>
+                  <select id="propType" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="propDistrict">District *</label>
+                  <select id="propDistrict" required></select>
+                </div>
+                <div class="form-group span-2">
+                  <label for="propLocality">Exact Locality / Area Name *</label>
+                  <input type="text" id="propLocality" required placeholder="e.g. Wakad Road, Near Phoenix Mall" />
+                </div>
+
+                <div class="form-group">
+                  <label for="propPrice">Exact Price (INR) *</label>
+                  <input type="number" id="propPrice" required min="50000" step="5000" placeholder="e.g. 1000000" />
+                  <small id="pricePreviewHint" class="field-hint"></small>
+                </div>
+                <div class="form-group">
+                  <label for="propArea">Area (Sq. Ft.) *</label>
+                  <input type="number" id="propArea" required min="50" step="10" placeholder="e.g. 650" />
+                  <small id="ppsfPreviewHint" class="field-hint"></small>
+                </div>
+                <div class="form-group">
+                  <label for="propConfig">Configuration *</label>
+                  <select id="propConfig" required></select>
+                </div>
+              </div>
+
+              <div class="form-group mt-1">
+                <label>Available Amenities</label>
+                <div id="amenitiesCheckboxGroup" class="amenities-checkbox-grid"></div>
+              </div>
+
+              <div class="form-grid-2 mt-1">
+                <div class="form-group">
+                  <label for="propImageUrl">Property Image URL (or upload file)</label>
+                  <input type="text" id="propImageUrl" placeholder="/images/flat-1.svg or https://..." />
+                </div>
+                <div class="form-group">
+                  <label for="propImageFile">Upload Image from Device</label>
+                  <input type="file" id="propImageFile" accept="image/png,image/jpeg,image/webp,image/gif" />
+                  <small id="uploadStatusHint" class="field-hint">Optional: PNG, JPG, WEBP up to 4 MB</small>
+                </div>
+              </div>
+
+              <div class="form-group mt-1">
+                <label for="propDescription">Property Description</label>
+                <textarea id="propDescription" rows="3" placeholder="Highlight key surroundings, floor, facing, water supply, and connectivity..."></textarea>
+              </div>
+
+              <div class="form-grid-2 mt-1">
+                <div class="form-group">
+                  <label for="propBrokerName">Broker Contact Name *</label>
+                  <input type="text" id="propBrokerName" required />
+                </div>
+                <div class="form-group">
+                  <label for="propBrokerPhone">Broker Contact Phone *</label>
+                  <input type="tel" id="propBrokerPhone" required />
+                </div>
+              </div>
+
+              <div class="form-actions-right mt-1">
+                <button type="button" class="btn btn-ghost" id="resetPropertyFormBtn">Reset</button>
+                <button type="submit" class="btn btn-primary" id="savePropertyBtn">Publish Listing</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Broker's Own Listings -->
+          <div class="broker-listings-section">
+            <div class="section-subheader">
+              <h3>Your Listed Properties</h3>
+              <span id="brokerListingsCount" class="pill pill-primary">0 Listings</span>
+            </div>
+            <div id="brokerListingsGrid" class="broker-listings-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY COMPARISON TRAY -->
+  <div id="compareTray" class="compare-tray hidden" role="region" aria-label="Property comparison bar">
+    <div class="container compare-tray-inner">
+      <div class="compare-tray-items" id="compareTrayItems"></div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openCompareModalBtn">
+          Compare Now (<span id="compareCountBadge">0</span>/4)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPERTY DETAILS MODAL -->
+  <div id="detailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Close details">&times;</button>
+      <div id="detailsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARISON MODAL -->
+  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="compareModalTitle">Side-by-Side Property Comparison</h2>
+          <p class="muted-text">Best metrics in each category are highlighted automatically.</p>
+        </div>
+        <button type="button" class="modal-close-inline" id="closeCompareModal" aria-label="Close comparison">&times;</button>
+      </div>
+      <div id="compareModalBody" class="compare-table-wrapper"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>PropCompare</strong> — Real Estate &amp; Property Price Comparison Minor Project</span>
+      <span>Built with HTML5, Modern CSS, Vanilla ES6 JS &amp; Python SQLite REST API</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
